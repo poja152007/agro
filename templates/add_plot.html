@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Plot | AgroRotate</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">🌾</span>
+                <span class="logo-text">Agro<span>Rotate</span></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/add_plot" class="active">Add Plot</a>
+                <a href="/recommendation">Recommendation</a>
+                <a href="/rotation">Rotation</a>
+                <a href="/companion">Companion</a>
+                <a href="/logout">Logout</a>
+            </nav>
+
+            <button class="menu-button" id="menuButton">☰</button>
+
+        </div>
+    </header>
+
+    <!-- Add Plot Form -->
+    <main class="form-container">
+
+        <div class="form-card">
+
+            <h2>Add Farm Plot</h2>
+            <p>
+                Enter your soil, climate, water availability, and previous crop details.
+                AgroRotate will use this information to recommend suitable crops
+                and generate a sustainable rotation plan.
+            </p>
+
+            <div id="voiceStatus" class="voice-status" hidden></div>
+
+            <form class="form-grid" id="addPlotForm" method="POST" action="/add_plot">
+
+                <div class="form-group full-width">
+                    <label for="name">Plot Name / நிலத்தின் பெயர்</label>
+
+                    <div class="voice-input-row">
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Example: Rice Field 1"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="voice-button"
+                            data-voice-target="name"
+                            aria-label="Use voice input for plot name"
+                        >
+                            🎤
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location / District / இடம் / மாவட்டம்</label>
+
+                    <div class="voice-input-row">
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="Example: Nashik, Maharashtra"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="voice-button"
+                            data-voice-target="location"
+                            aria-label="Use voice input for location"
+                        >
+                            🎤
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="area_acres">Area (Acres) / பரப்பளவு (ஏக்கர்)</label>
+                    <input
+                        type="number"
+                        id="area_acres"
+                        name="area_acres"
+                        placeholder="Example: 2.5"
+                        step="0.01"
+                        min="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="nitrogen">Nitrogen (N) / நைட்ரஜன் (N)</label>
+                    <input
+                        type="number"
+                        id="nitrogen"
+                        name="nitrogen"
+                        placeholder="Example: 90"
+                        step="0.01"
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phosphorus">Phosphorus (P) / பாஸ்பரஸ் (P)</label>
+                    <input
+                        type="number"
+                        id="phosphorus"
+                        name="phosphorus"
+                        placeholder="Example: 42"
+                        step="0.01"
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="potassium">Potassium (K) / பொட்டாசியம் (K)</label>
+                    <input
+                        type="number"
+                        id="potassium"
+                        name="potassium"
+                        placeholder="Example: 43"
+                        step="0.01"
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="soil_ph">Soil pH / மண் pH</label>
+                    <input
+                        type="number"
+                        id="soil_ph"
+                        name="soil_ph"
+                        placeholder="Example: 6.5"
+                        step="0.01"
+                        min="0"
+                        max="14"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="temperature">Temperature (°C) / வெப்பநிலை (°C)</label>
+                    <input
+                        type="number"
+                        id="temperature"
+                        name="temperature"
+                        placeholder="Example: 27"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="humidity">Humidity (%) / ஈரப்பதம் (%)</label>
+                    <input
+                        type="number"
+                        id="humidity"
+                        name="humidity"
+                        placeholder="Example: 78"
+                        step="0.01"
+                        min="0"
+                        max="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="rainfall">Rainfall (mm) / மழைப்பொழிவு (மி.மீ.)</label>
+                    <input
+                        type="number"
+                        id="rainfall"
+                        name="rainfall"
+                        placeholder="Example: 180"
+                        step="0.01"
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="season">Season / பருவம்</label>
+                    <select id="season" name="season" required>
+                        <option value="">Select Season / பருவத்தைத் தேர்ந்தெடுக்கவும்</option>
+                        <option value="kharif">Kharif / கரீஃப்</option>
+                        <option value="rabi">Rabi / ரபி</option>
+                        <option value="zaid">Zaid / ஸாயித்</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="irrigation_type">Irrigation Type / பாசன வகை</label>
+                    <select id="irrigation_type" name="irrigation_type" required>
+                        <option value="">Select Irrigation Type / பாசன வகையைத் தேர்ந்தெடுக்கவும்</option>
+                        <option value="rainfed">Rainfed / மழையை நம்பியது</option>
+                        <option value="canal">Canal / கால்வாய்</option>
+                        <option value="borewell">Borewell / போர்வெல்</option>
+                        <option value="drip">Drip / சொட்டு நீர் பாசனம்</option>
+                        <option value="sprinkler">Sprinkler / தெளிப்பான்</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="groundwater_depth_m">
+                        Groundwater Depth (metres) / நிலத்தடி நீர் ஆழம் (மீட்டர்)
+                    </label>
+                    <input
+                        type="number"
+                        id="groundwater_depth_m"
+                        name="groundwater_depth_m"
+                        placeholder="Example: 12"
+                        step="0.01"
+                        min="0"
+                        required
+                    >
+                    <small>
+                        Enter the depth from the ground surface to the water level.
+                        / தரை மட்டத்திலிருந்து நீர் மட்டம் வரை உள்ள ஆழத்தை உள்ளிடவும்.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="monsoon_outlook">
+                        Monsoon Outlook / பருவமழை நிலை
+                    </label>
+                    <select id="monsoon_outlook" name="monsoon_outlook" required>
+                        <option value="">Select Monsoon Outlook / பருவமழை நிலையைத் தேர்ந்தெடுக்கவும்</option>
+                        <option value="normal">Normal / சாதாரணம்</option>
+                        <option value="deficit">Deficit / குறைவு</option>
+                        <option value="unknown">Unknown / தெரியவில்லை</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="irrigation_reliability">
+                        Irrigation Reliability / பாசன நீர் நம்பகத்தன்மை
+                    </label>
+                    <select id="irrigation_reliability" name="irrigation_reliability" required>
+                        <option value="">Select Irrigation Reliability / பாசன நம்பகத்தன்மையைத் தேர்ந்தெடுக்கவும்</option>
+                        <option value="reliable">Reliable / நம்பகமானது</option>
+                        <option value="limited">Limited / குறைவானது</option>
+                        <option value="unreliable">Unreliable / நம்பகமற்றது</option>
+                        <option value="unknown">Unknown / தெரியவில்லை</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="previous_crop">Previous Crop / முந்தைய பயிர்</label>
+
+                    <div class="voice-input-row">
+                        <input
+                            type="text"
+                            id="previous_crop"
+                            name="previous_crop"
+                            placeholder="Example: Rice"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="voice-button"
+                            data-voice-target="previous_crop"
+                            aria-label="Use voice input for previous crop"
+                        >
+                            🎤
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="form-button">
+                    Get AI Recommendation / AI பரிந்துரையைப் பெறுங்கள்
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 AgroRotate | AI-Based Crop Rotation and Companion Planting Planner</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/voice-input.js"></script>
+
+</body>
+</html>

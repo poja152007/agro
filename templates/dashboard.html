@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AgroRotate</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">🌾</span>
+                <span class="logo-text">Agro<span>Rotate</span></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+                <a href="/dashboard" class="active">Dashboard</a>
+                <a href="/add_plot">Add Plot</a>
+                <a href="/recommendation">Recommendation</a>
+                <a href="/admin">Admin</a>
+                <a href="/rotation">Rotation</a>
+                <a href="/companion">Companion</a>
+                <a href="/soil-snap">SoilSnap</a>
+                <a href="/outcome-feedback">Outcome Feedback</a>
+                <a href="/logout">Logout</a>
+            </nav>
+
+            <button class="menu-button" id="menuButton">☰</button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="dashboard-header">
+            <div>
+                <h2>
+                    Welcome to Your Dashboard /
+                    உங்கள் டாஷ்போர்டுக்கு வரவேற்கிறோம்
+                </h2>
+
+                <p>
+                    Monitor your plots, soil health, and AI crop recommendations. /
+                    உங்கள் நிலங்கள், மண் ஆரோக்கியம் மற்றும் AI பயிர் பரிந்துரைகளைக் கண்காணியுங்கள்.
+                </p>
+            </div>
+
+            <a href="/add_plot" class="btn btn-primary">
+                + Add New Plot / + புதிய நிலம் சேர்க்கவும்
+            </a>
+        </div>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h4>Total Plots / மொத்த நிலங்கள்</h4>
+                <h2 id="totalPlots">0</h2>
+                <p>Registered farm plots / பதிவு செய்யப்பட்ட விவசாய நிலங்கள்</p>
+            </div>
+
+            <div class="stat-card">
+                <h4>Latest Recommendation / சமீபத்திய பரிந்துரை</h4>
+                <h2 id="latestCrop">--</h2>
+                <p>AI recommended crop / AI பரிந்துரைத்த பயிர்</p>
+            </div>
+
+            <div class="stat-card">
+                <h4>Rotation Status / சுழற்சி நிலை</h4>
+                <h2 id="rotationStatus">--</h2>
+                <p>Current rotation plan / தற்போதைய சுழற்சி திட்டம்</p>
+            </div>
+
+            <div class="stat-card">
+                <h4>Soil Health / மண் ஆரோக்கியம்</h4>
+                <h2 id="soilHealth">--</h2>
+                <p>Based on N-P-K and pH / N-P-K மற்றும் pH அடிப்படையில்</p>
+            </div>
+        </section>
+
+        <section class="chart-card">
+            <h3>Soil Nutrient Analysis / மண் ஊட்டச்சத்து பகுப்பாய்வு</h3>
+            <canvas id="soilChart"></canvas>
+        </section>
+
+        <section class="chart-card">
+            <h3>Crop Recommendation Confidence / பயிர் பரிந்துரை நம்பகத்தன்மை</h3>
+            <canvas id="cropChart"></canvas>
+        </section>
+
+        <section class="chart-card">
+            <h3>My Farm Plots / எனது விவசாய நிலங்கள்</h3>
+
+            <div class="plot-list" id="plotList">
+                <div class="plot-card">
+                    <h3>No plots added yet / இன்னும் நிலங்கள் சேர்க்கப்படவில்லை</h3>
+
+                    <p>
+                        Add your first farm plot to receive AI-based crop
+                        recommendations and a sustainable rotation plan. /
+                        AI அடிப்படையிலான பயிர் பரிந்துரைகள் மற்றும் நிலையான
+                        சுழற்சி திட்டம் பெற உங்கள் முதல் விவசாய நிலத்தைச் சேர்க்கவும்.
+                    </p>
+
+                    <div class="plot-actions">
+                        <a href="/add_plot" class="btn btn-primary">
+                            Add Plot / நிலம் சேர்க்கவும்
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="chart-card">
+            <h3>
+                Farmer Outcome Feedback /
+                விவசாயி முடிவு கருத்து
+            </h3>
+
+            <p>
+                Record what actually happened after following a recommendation.
+                Your feedback helps build anonymized local evidence. /
+                பரிந்துரையைப் பின்பற்றிய பிறகு உண்மையாக நடந்ததைப் பதிவு செய்யுங்கள்.
+                உங்கள் கருத்து அநாமதேயமான உள்ளூர் ஆதாரத்தை உருவாக்க உதவுகிறது.
+            </p>
+
+            <div class="plot-actions">
+                <a href="/outcome-feedback" class="btn btn-primary">
+                    Record Outcome / முடிவைப் பதிவு செய்யுங்கள்
+                </a>
+            </div>
+
+            <div id="outcomeFeedbackSummary" class="outcome-feedback-summary">
+                Loading your outcome feedback… /
+                உங்கள் முடிவு கருத்தை ஏற்றுகிறது…
+            </div>
+        </section>
+
+       
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 AgroRotate | AI-Based Crop Rotation and Companion Planting Planner</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/js/charts.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/outcome_feedback.js"></script>
+</body>
+</html>

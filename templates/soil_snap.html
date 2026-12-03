@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SoilSnap | AgroRotate</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo" aria-label="AgroRotate home">
+                <span class="logo-text">
+                    Agro<span>Rotate</span>
+                </span>
+            </a>
+
+
+            <nav
+                class="nav-links"
+                id="navLinks"
+                aria-label="Main navigation"
+            >
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/add_plot">Add Plot</a>
+                <a href="/recommendation">Recommendation</a>
+                <a href="/rotation">Rotation</a>
+                <a href="/companion">Companion</a>
+                <a href="/soil-snap" class="active">SoilSnap</a>
+                <a href="/logout">Logout</a>
+            </nav>
+
+
+            <button
+                type="button"
+                class="menu-button"
+                id="menuButton"
+                aria-label="Toggle navigation"
+                aria-controls="navLinks"
+                aria-expanded="false"
+            >
+                Menu
+            </button>
+        </div>
+    </header>
+
+
+    <!-- Main content -->
+    <main class="rotation-container">
+        <header class="result-header">
+            <span class="section-badge">
+                SoilSnap
+            </span>
+
+
+            <h1>Soil Photo Texture Assistant</h1>
+
+
+            <p>
+                Upload a clear photo of your soil sample to get a preliminary
+                visual texture estimate. This does not replace laboratory
+                soil testing or a Soil Health Card.
+            </p>
+
+
+            <p class="tamil-text">
+                மண் மாதிரியின் தெளிவான புகைப்படத்தை பதிவேற்றி ஒரு துவக்க
+                காட்சி அமைப்பு மதிப்பீட்டைப் பெறுங்கள். இது ஆய்வக மண்
+                பரிசோதனை அல்லது மண் ஆரோக்கிய அட்டையை மாற்றாது.
+            </p>
+        </header>
+
+
+        <div
+            id="soilSnapMessage"
+            class="flash-message"
+            role="status"
+            aria-live="polite"
+        >
+            Upload a soil photo to begin.
+        </div>
+
+
+        <!-- Upload form -->
+        <section
+            class="chart-card"
+            aria-labelledby="uploadHeading"
+        >
+            <h2 id="uploadHeading">Upload Soil Photo</h2>
+
+
+            <form
+                id="soilSnapForm"
+                class="form-grid"
+                enctype="multipart/form-data"
+            >
+                <div class="form-group full-width">
+                    <label for="soilPhoto">
+                        Soil Photo / மண் புகைப்படம்
+                    </label>
+
+
+                    <input
+                        type="file"
+                        id="soilPhoto"
+                        name="soil_photo"
+                        accept="image/jpeg,image/png"
+                        capture="environment"
+                        required
+                    >
+
+
+                    <small>
+                        Take a photo of a small soil sample in daylight.
+                        Use a plain background and avoid hands, tools,
+                        plants, stones, and wet mud.
+                    </small>
+
+
+                    <small class="tamil-text">
+                        பகல் ஒளியில் சிறிய மண் மாதிரியின் புகைப்படத்தை
+                        எடுக்கவும். சாதாரண பின்னணியைப் பயன்படுத்தவும்;
+                        கை, கருவி, செடி, கல் மற்றும் ஈரமான மண்ணை
+                        தவிர்க்கவும்.
+                    </small>
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="form-button"
+                    id="analyzeSoilButton"
+                >
+                    Analyze Soil Photo / மண் புகைப்படத்தை பகுப்பாய்வு செய்யவும்
+                </button>
+            </form>
+        </section>
+
+
+        <!-- Result -->
+        <section
+            class="chart-card"
+            id="soilSnapResult"
+            hidden
+            aria-labelledby="resultHeading"
+        >
+            <h2 id="resultHeading">Preliminary Soil Texture Result</h2>
+
+
+            <div class="main-recommendation">
+                <h3>Predicted Soil Texture / கணிக்கப்பட்ட மண் அமைப்பு</h3>
+
+
+                <h1 id="predictedTexture">—</h1>
+
+
+                <div class="confidence-bar">
+                    <div
+                        class="confidence-fill"
+                        id="soilConfidenceFill"
+                        style="width: 0%;"
+                    ></div>
+                </div>
+
+
+                <p id="soilConfidenceText">
+                    Model confidence will appear here.
+                </p>
+            </div>
+
+
+            <h3>All Predictions / அனைத்து கணிப்புகள்</h3>
+
+
+            <div
+                class="companion-tags"
+                id="soilProbabilityTags"
+            >
+                <span class="companion-tag tag-neutral">
+                    Waiting for analysis…
+                </span>
+            </div>
+
+
+            <h3>Important Limitation / முக்கிய வரம்பு</h3>
+
+
+            <p id="soilSnapDisclaimer">
+                Soil-photo classification is a preliminary visual estimate.
+                It cannot replace laboratory soil testing or a Soil Health Card.
+            </p>
+
+
+            <p
+                id="soilSnapDisclaimerTamil"
+                class="tamil-text"
+            >
+                மண் புகைப்பட வகைப்பாடு ஒரு துவக்க காட்சி மதிப்பீடு ஆகும்.
+                இது ஆய்வக மண் பரிசோதனை அல்லது மண் ஆரோக்கிய அட்டையை
+                மாற்றாது.
+            </p>
+        </section>
+
+        <section id="soilPhotoHistory" class="card">
+    <h2>Past SoilSnap Results / முந்தைய மண் புகைப்பட முடிவுகள்</h2>
+
+    <p>
+        These are preliminary visual-texture estimates saved from your
+        SoilSnap uploads. They are not laboratory soil-test results or
+        Soil Health Card results.
+    </p>
+
+    <ul id="soilPhotoHistoryList" class="soil-photo-history-list">
+        <li class="companion-tag tag-neutral">
+            Loading past SoilSnap results…
+        </li>
+    </ul>
+</section>
+
+        <!-- Page actions -->
+        <div class="plot-actions">
+            <a href="/dashboard" class="btn btn-outline">
+                Back to Dashboard
+            </a>
+
+
+            <a href="/add_plot" class="btn btn-primary">
+                Add New Plot
+            </a>
+        </div>
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>
+                © 2026 AgroRotate |
+                Crop Rotation and Companion Planting Planner
+            </p>
+        </div>
+    </footer>
+
+
+    <script src="/static/js/soil_snap.js"></script>
+</body>
+</html>

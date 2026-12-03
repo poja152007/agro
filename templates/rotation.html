@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crop Rotation Planner | AgroRotate</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo" aria-label="AgroRotate home">
+                <span class="logo-text">
+                    Agro<span>Rotate</span>
+                </span>
+            </a>
+
+            <nav
+                class="nav-links"
+                id="navLinks"
+                aria-label="Main navigation"
+            >
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/add-plot">Add Plot</a>
+
+                <a href="/recommendation" id="recommendationLink">
+                    Recommendation
+                </a>
+
+                <a
+                    href="/rotation"
+                    class="active"
+                    aria-current="page"
+                >
+                    Rotation
+                </a>
+
+                <a href="/companion" id="companionLink">
+                    Companion
+                </a>
+
+                <a href="/logout">Logout</a>
+            </nav>
+
+            <button
+                type="button"
+                class="menu-button"
+                id="menuButton"
+                aria-label="Toggle navigation"
+                aria-controls="navLinks"
+                aria-expanded="false"
+            >
+                Menu
+            </button>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="rotation-container">
+        <header class="result-header">
+            <span class="section-badge">
+                Plan Your Next Seasons
+            </span>
+
+            <h1>Crop Rotation Planner</h1>
+
+            <p>
+                Generate a draft crop sequence for your selected plot.
+                Review the planning reasons and limitations before
+                using the results.
+            </p>
+        </header>
+
+        <!-- Loading, success, and error messages -->
+        <div
+            id="rotationMessage"
+            class="flash-message"
+            role="status"
+            aria-live="polite"
+        >
+            Checking selected plot…
+        </div>
+
+        <noscript>
+            <p class="flash-message flash-error">
+                JavaScript is required to generate a rotation plan.
+                Enable JavaScript and reload this page.
+            </p>
+        </noscript>
+
+        <!-- Plot summary -->
+        <section
+            class="stats-grid"
+            aria-label="Selected plot details"
+        >
+            <article class="stat-card">
+                <h2>Selected Plot</h2>
+                <p id="rotationPlotName">Not loaded</p>
+            </article>
+
+            <article class="stat-card">
+                <h2>Previous Crop</h2>
+                <p id="rotationPreviousCrop">Not loaded</p>
+            </article>
+
+            <article class="stat-card">
+                <h2>Plan Status</h2>
+                <p id="rotationPlanStatus">Not generated</p>
+            </article>
+        </section>
+
+        <!-- Rotation settings -->
+        <section
+            class="chart-card"
+            aria-labelledby="settingsHeading"
+        >
+            <h2 id="settingsHeading">Planning Settings</h2>
+
+            <form id="rotationForm" class="form-grid">
+                <div class="form-group">
+                    <label for="rotationSeasons">
+                        Number of seasons
+                    </label>
+
+                    <select
+                        id="rotationSeasons"
+                        name="seasons"
+                        required
+                    >
+                        <option value="2">2 seasons</option>
+                        <option value="3">3 seasons</option>
+                        <option value="4" selected>4 seasons</option>
+                        <option value="5">5 seasons</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="rotationStartSeason">
+                        Starting season
+                    </label>
+
+                    <select
+                        id="rotationStartSeason"
+                        name="start_season"
+                        aria-describedby="seasonHelp"
+                        required
+                    >
+                        <option value="">
+                            Select a starting season
+                        </option>
+                        <option value="kharif">Kharif</option>
+                        <option value="rabi">Rabi</option>
+                        <option value="zaid">Zaid</option>
+                    </select>
+
+                    <small id="seasonHelp">
+                        The current prototype records this choice,
+                        but does not validate seasonal suitability.
+                    </small>
+                </div>
+
+                <!-- Enabled; rotation.js handles submission -->
+                <button
+                    type="submit"
+                    class="form-button"
+                    id="generateRotationButton"
+                >
+                    Generate Rotation Plan
+                </button>
+            </form>
+        </section>
+
+        <!-- Generated crop cards -->
+        <section
+            class="chart-card"
+            aria-labelledby="planHeading"
+        >
+            <h2 id="planHeading">Proposed Crop Sequence</h2>
+
+            <div
+                class="rotation-timeline"
+                id="rotationTimeline"
+                aria-live="polite"
+            >
+                <article class="rotation-card">
+                    <h3>No plan generated yet</h3>
+                    <p>
+                        Choose your planning settings and click
+                        Generate Rotation Plan.
+                    </p>
+                </article>
+            </div>
+            <div class="save-plan-actions">
+                <button
+                    type="button"
+                    id="saveRotationButton"
+                    class="btn btn-primary"
+                    disabled
+                >
+                    Save Rotation Plan
+                </button>
+
+
+                <p
+                    id="saveRotationStatus"
+                    class="save-status"
+                    aria-live="polite"
+                ></p>
+            </div>
+        </section>
+
+        <!-- Explanation and warnings -->
+        <section
+            class="chart-card"
+            aria-labelledby="reasonsHeading"
+        >
+            <h2 id="reasonsHeading">Planning Reasons</h2>
+
+            <p id="rotationExplanation">
+                Reasons for each crop selection will appear
+                after a plan is generated.
+            </p>
+
+            <ul id="rotationWarnings"></ul>
+        </section>
+
+      
+
+        <!-- Page actions -->
+        <div class="plot-actions">
+            <a href="/dashboard" class="btn btn-outline">
+                Back to Dashboard
+            </a>
+
+            <a
+                href="/recommendation"
+                id="backToRecommendation"
+                class="btn btn-primary"
+            >
+                View Crop Recommendations
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>
+                © 2026 AgroRotate |
+                Crop Rotation and Companion Planting Planner
+            </p>
+        </div>
+    </footer>
+
+    <!-- Rotation page functionality -->
+    <script src="/static/js/rotation.js"></script>
+
+</body>
+</html>

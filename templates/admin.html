@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Portal | AgroRotate</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo" aria-label="AgroRotate home">
+                <span class="logo-text">
+                    Agro<span>Rotate</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/add-plot">Add Plot</a>
+                <a href="/admin" class="active" aria-current="page">Admin</a>
+                <a href="/logout">Logout</a>
+            </nav>
+
+            <button
+                type="button"
+                class="menu-button"
+                id="menuButton"
+                aria-label="Toggle navigation"
+                aria-controls="navLinks"
+                aria-expanded="false"
+            >
+                Menu
+            </button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="dashboard-header">
+            <div>
+                <h2>Admin Portal</h2>
+                <p>
+                    Review registered users and the land plots recorded in
+                    AgroRotate.
+                </p>
+            </div>
+
+            <a href="/dashboard" class="btn btn-outline">
+                Back to Dashboard
+            </a>
+        </div>
+
+        <div
+            id="adminMessage"
+            class="flash-message"
+            role="status"
+            aria-live="polite"
+        >
+            Loading admin data…
+        </div>
+
+        <section class="stats-grid" aria-label="Platform summary">
+            <article class="stat-card">
+                <h4>Total Users</h4>
+                <h2 id="totalUsers">0</h2>
+                <p>Registered accounts</p>
+            </article>
+
+            <article class="stat-card">
+                <h4>Total Plots</h4>
+                <h2 id="totalPlots">0</h2>
+                <p>Land plots recorded</p>
+            </article>
+
+            <article class="stat-card">
+                <h4>Total Land Area</h4>
+                <h2 id="totalArea">0</h2>
+                <p>Acres recorded</p>
+            </article>
+        </section>
+
+        <section class="chart-card" aria-labelledby="usersHeading">
+            <h2 id="usersHeading">Registered Users</h2>
+
+            <div class="admin-controls">
+                <label for="adminSearch">Search users or plots</label>
+
+                <input
+                    type="search"
+                    id="adminSearch"
+                    placeholder="Search by name, email, plot, or location"
+                    autocomplete="off"
+                >
+            </div>
+
+            <div id="userList" class="plot-list">
+                <div class="plot-card">
+                    <h3>Loading users…</h3>
+                    <p>Please wait while the admin data loads.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="chart-card">
+            <h2>Prototype Limitations</h2>
+
+            <p>
+                This admin view is for demonstration and project management.
+                It displays only user and plot records already stored in the
+                AgroRotate database.
+            </p>
+
+            <p>
+                It does not display passwords, password hashes, recommendations,
+                or saved rotation plans. Admin access is controlled by an email
+                allowlist in this prototype.
+            </p>
+        </section>
+        <section class="chart-card" aria-labelledby="localEvidenceHeading">
+    <h2 id="localEvidenceHeading">
+        Local Validation Registry /
+        உள்ளூர் சரிபார்ப்பு பதிவேடு
+    </h2>
+
+    <p>
+        Anonymized farmer-reported outcomes from consenting users.
+        This is supporting context, not proof of crop success. /
+        சம்மதம் அளித்த விவசாயிகளின் அநாமதேய முடிவு அறிக்கைகள்.
+        இது ஆதரவு சூழல் மட்டுமே; பயிர் வெற்றிக்கான ஆதாரம் அல்ல.
+    </p>
+
+    <div id="localEvidenceList" class="local-evidence-list">
+        Loading local evidence… /
+        உள்ளூர் ஆதாரத்தை ஏற்றுகிறது…
+    </div>
+
+    <p class="disclaimer">
+        Local evidence is farmer-reported and may be affected by weather,
+        pests, irrigation, soil, and management. It is not a controlled
+        field trial. /
+        உள்ளூர் ஆதாரம் விவசாயிகளால் பதிவு செய்யப்பட்டது. வானிலை, பூச்சிகள்,
+        பாசனம், மண் மற்றும் மேலாண்மை இதில் தாக்கத்தை ஏற்படுத்தலாம்.
+        இது கட்டுப்படுத்தப்பட்ட வயல் சோதனை அல்ல.
+    </p>
+</section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>
+                © 2026 AgroRotate |
+                Crop Rotation and Companion Planting Planner
+            </p>
+        </div>
+    </footer>
+
+    <script src="/static/js/admin.js"></script>
+    <script src="/static/js/outcome_feedback.js"></script>
+</body>
+</html>

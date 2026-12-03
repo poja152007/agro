@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outcome Feedback | AgroRotate</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">🌾</span>
+                <span class="logo-text">Agro<span>Rotate</span></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/add_plot">Add Plot</a>
+                <a href="/recommendation">Recommendation</a>
+                <a href="/rotation">Rotation</a>
+                <a href="/companion">Companion</a>
+                <a href="/soil-snap">SoilSnap</a>
+                <a href="/outcome-feedback" class="active">Outcome Feedback</a>
+                <a href="/logout">Logout</a>
+            </nav>
+
+            <button class="menu-button" id="menuButton">☰</button>
+        </div>
+    </header>
+
+    <main class="form-container">
+        <div class="form-card">
+            <h2>Record Farmer Outcome</h2>
+
+            <p>
+                Record the real outcome after a crop recommendation.
+                Your feedback may be included in anonymized local evidence
+                only with your consent.
+            </p>
+
+            <form class="form-grid" id="outcomeFeedbackForm">
+                <div class="form-group">
+                    <label for="feedbackPlot">Plot / நிலம்</label>
+                    <select id="feedbackPlot" required>
+                        <option value="">Select Plot / நிலத்தைத் தேர்ந்தெடுக்கவும்</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="feedbackRecommendation">
+                        Linked Recommendation / இணைக்கப்பட்ட பரிந்துரை
+                    </label>
+                    <select id="feedbackRecommendation">
+                        <option value="">No linked recommendation</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="cropGrown">
+                        Crop Actually Grown / உண்மையாக பயிரிட்ட பயிர்
+                    </label>
+                    <input
+                        type="text"
+                        id="cropGrown"
+                        placeholder="Example: Tomato"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="feedbackSeason">Season / பருவம்</label>
+                    <select id="feedbackSeason" required>
+                        <option value="">Select Season / பருவத்தைத் தேர்ந்தெடுக்கவும்</option>
+                        <option value="kharif">Kharif / கரீஃப்</option>
+                        <option value="rabi">Rabi / ரபி</option>
+                        <option value="zaid">Zaid / ஸாயித்</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="outcomeStatus">Outcome / முடிவு</label>
+                    <select id="outcomeStatus" required>
+                        <option value="">Select Outcome / முடிவைத் தேர்ந்தெடுக்கவும்</option>
+                        <option value="good">Good / நல்லது</option>
+                        <option value="moderate">Moderate / நடுத்தரம்</option>
+                        <option value="poor">Poor / மோசமானது</option>
+                        <option value="crop_failed">Crop Failed / பயிர் தோல்வி</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="yieldObserved">
+                        Observed Yield / கவனிக்கப்பட்ட விளைச்சல்
+                    </label>
+                    <input
+                        type="number"
+                        id="yieldObserved"
+                        placeholder="Example: 12.5"
+                        step="0.01"
+                        min="0"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="yieldUnit">Yield Unit / விளைச்சல் அலகு</label>
+                    <input
+                        type="text"
+                        id="yieldUnit"
+                        placeholder="Example: quintal/acre"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="pestIssue">
+                        Pest or Disease Issue / பூச்சி அல்லது நோய் பிரச்சினை
+                    </label>
+                    <select id="pestIssue" required>
+                        <option value="none">None / இல்லை</option>
+                        <option value="minor">Minor / குறைவானது</option>
+                        <option value="major">Major / கடுமையானது</option>
+                        <option value="unknown">Unknown / தெரியவில்லை</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="waterShortage">
+                        Water Shortage / நீர் பற்றாக்குறை
+                    </label>
+                    <select id="waterShortage" required>
+                        <option value="none">None / இல்லை</option>
+                        <option value="minor">Minor / குறைவானது</option>
+                        <option value="major">Major / கடுமையானது</option>
+                        <option value="unknown">Unknown / தெரியவில்லை</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="farmerNotes">
+                        Notes / குறிப்புகள்
+                    </label>
+                    <textarea
+                        id="farmerNotes"
+                        rows="3"
+                        placeholder="Add any useful field observation"
+                    ></textarea>
+                </div>
+
+                   <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="consentAnonymousUse">
+                        Allow anonymized use in the Local Validation Registry
+                    </label>
+                </div>
+
+                <button  id="saveOutcomeButton" type="submit" class="form-button">
+                    Save Outcome / முடிவைச் சேமிக்கவும்
+                </button>
+
+                <p id="outcomeFeedbackStatus" class="form-status"></p>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 AgroRotate | AI-Based Crop Rotation and Companion Planting Planner</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/outcome_feedback.js"></script>
+</body>
+</html>

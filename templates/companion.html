@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Companion Planting | AgroRotate</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo" aria-label="AgroRotate home">
+                <span class="logo-text">Agro<span>Rotate</span></span>
+            </a>
+
+            <nav
+                class="nav-links"
+                id="navLinks"
+                aria-label="Main navigation"
+            >
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/add-plot">Add Plot</a>
+
+                <a href="/recommendation" id="recommendationLink">
+                    Recommendation
+                </a>
+
+                <a href="/rotation" id="rotationLink">
+                    Rotation
+                </a>
+
+                <a
+                    href="/companion"
+                    class="active"
+                    aria-current="page"
+                >
+                    Companion
+                </a>
+
+                <a href="/logout">Logout</a>
+            </nav>
+
+            <button
+                type="button"
+                class="menu-button"
+                id="menuButton"
+                aria-label="Toggle navigation"
+                aria-controls="navLinks"
+                aria-expanded="false"
+            >
+                Menu
+            </button>
+        </div>
+    </header>
+
+    <main class="companion-container">
+        <header class="result-header">
+            <span class="section-badge">Planting Relationships</span>
+
+            <h1>Companion Planting Advisor</h1>
+
+            <p>
+                Explore the planting relationships recorded in your
+                project's crop knowledge base.
+            </p>
+        </header>
+
+        <div
+            id="companionMessage"
+            class="flash-message"
+            role="status"
+            aria-live="polite"
+        >
+            Checking selected plot…
+        </div>
+
+        <section
+            class="stats-grid"
+            aria-label="Selected plot and crop"
+        >
+            <article class="stat-card">
+                <h2>Farm Plot</h2>
+                <p id="companionPlotName">Not selected</p>
+            </article>
+
+            <article class="stat-card">
+                <h2>Selected Crop</h2>
+                <p id="selectedCropName">Not loaded</p>
+            </article>
+
+            <article class="stat-card">
+                <h2>Data Source</h2>
+                <p>Project companion-planting CSV, searched in both directions</p>
+            </article>
+        </section>
+
+        <section
+            class="companion-section"
+            aria-labelledby="beneficialHeading"
+        >
+            <h2 id="beneficialHeading">Beneficial Companions</h2>
+
+            <p>
+                Crop relationships marked as beneficial in the
+                project knowledge base.
+            </p>
+
+            <div
+                class="companion-tags"
+                id="beneficialCompanions"
+                aria-live="polite"
+            >
+                <p>Companion data has not been loaded.</p>
+            </div>
+        </section>
+
+        <section
+            class="companion-section"
+            aria-labelledby="avoidHeading"
+        >
+            <h2 id="avoidHeading">Avoid or Use Caution</h2>
+
+            <p>
+                Relationships marked as avoid or caution in the
+                project knowledge base.
+            </p>
+
+            <div
+                class="companion-tags"
+                id="avoidCompanions"
+                aria-live="polite"
+            >
+                <p>Avoidance data has not been loaded.</p>
+            </div>
+        </section>
+
+        <section
+    class="companion-section"
+    aria-labelledby="neutralHeading"
+>
+    <h2 id="neutralHeading">Neutral or Unverified Relationships</h2>
+
+
+    <p>
+        These crops have a recorded relationship that is not clearly
+        marked as beneficial or avoided. Review them carefully before
+        planting together.
+    </p>
+
+
+    <div
+        class="companion-tags"
+        id="neutralCompanions"
+        aria-live="polite"
+    >
+        <p>Neutral relationship data has not been loaded.</p>
+    </div>
+</section>
+        <section
+            class="chart-card"
+            aria-labelledby="notesHeading"
+        >
+            <h2 id="notesHeading">Knowledge-Base Notes</h2>
+
+            <p id="companionExplanation">
+                Notes about the selected crop will appear here.
+            </p>
+
+            <ul id="companionWarnings"></ul>
+        </section>
+
+        <section
+            class="chart-card"
+            aria-labelledby="limitationsHeading"
+        >
+            <h2 id="limitationsHeading">Prototype Limitations</h2>
+
+            <p>
+                These results reflect your project's manually maintained
+                CSV entries. They are not independently verified
+                recommendations. Missing entries should not be treated
+                as proof that two crops are compatible.
+            </p>
+
+            <p>
+                This interface does not calculate planting distances,
+                sowing dates, or local field suitability.
+            </p>
+        </section>
+
+        <div class="plot-actions">
+            <a href="/dashboard" class="btn btn-outline">
+                Back to Dashboard
+            </a>
+
+            <a
+                href="/recommendation"
+                id="backToRecommendation"
+                class="btn btn-primary"
+            >
+                View Recommendation
+            </a>
+
+            <button
+                type="button"
+                id="reloadCompanions"
+                class="btn btn-outline"
+                disabled
+            >
+                Reload Advice
+            </button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>
+                © 2026 AgroRotate |
+                Crop Rotation and Companion Planting Planner
+            </p>
+        </div>
+    </footer>
+<script src="/static/js/companion.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation | AgroRotate</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+<script src="/static/js/main.js"></script>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">🌾</span>
+                <span class="logo-text">Agro<span>Rotate</span></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/add_plot">Add Plot</a>
+                <a href="/recommendation" class="active">Recommendation</a>
+                <a href="/rotation">Rotation</a>
+                <a href="/companion">Companion</a>
+                <a href="/logout">Logout</a>
+            </nav>
+
+            <button class="menu-button" id="menuButton">☰</button>
+
+        </div>
+    </header>
+
+    <!-- Recommendation Result -->
+    <main class="result-container">
+
+        <div class="result-header">
+            <h2>AI Crop Recommendation</h2>
+            <p>
+                Based on your soil nutrients, climate conditions, and previous crop,
+                AgroRotate recommends the following crops.
+            </p>
+        </div>
+
+        <!-- Main Recommendation -->
+        <div class="main-recommendation">
+
+            <h3>Best Recommended Crop</h3>
+            <h1 id="recommendedCrop">Loading...</h1>
+
+            <div class="confidence-bar">
+                <div class="confidence-fill" id="confidenceFill" style="width: 0%;"></div>
+            </div>
+
+            <p id="confidenceText">Analyzing soil and climate data...</p>
+            <button
+                type="button"
+                id="saveRecommendationButton"
+                class="btn btn-primary"
+                disabled>
+            Save Recommendation
+            </button>
+
+            <p id="saveRecommendationStatus" class="save-status"></p>   
+        </div>
+
+        <!-- Other Recommendations -->
+        <section class="recommendation-list" id="recommendationList">
+
+            <div class="recommendation-card">
+                <h3>Other Suitable Crops</h3>
+                <p>Waiting for AI analysis...</p>
+            </div>
+
+        </section>
+
+        <!-- Rotation Plan -->
+        <section class="chart-card">
+            <h3>Suggested Crop Rotation Plan</h3>
+
+            <div class="rotation-timeline" id="rotationTimeline">
+                <div class="rotation-card">
+                    <h4>Season 1</h4>
+                    <h2>Loading...</h2>
+                </div>
+            </div>
+<a
+    href="/rotation"
+    id="viewRotationLink"
+    class="btn btn-primary"
+>
+    View Full Rotation Plan
+</a>
+        </section>
+
+        <!-- Companion Plants -->
+        <section class="chart-card">
+            <h3>Companion Planting Advice</h3>
+
+            <div class="companion-section">
+                <h3>✅ Best Companion Crops</h3>
+                <div class="companion-tags" id="companionTags">
+                    <span class="companion-tag tag-success">Loading...</span>
+                </div>
+            </div>
+
+            <div class="companion-section">
+                <h3>❌ Avoid Planting With</h3>
+                <div class="companion-tags" id="avoidTags">
+                    <span class="companion-tag tag-danger">Loading...</span>
+                </div>
+            </div>
+
+            <a href="/companion" id="viewCompanionLink" class="btn btn-primary">
+                View Companion Planting Guide
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 AgroRotate | AI-Based Crop Rotation and Companion Planting Planner</p>
+        </div>
+    </footer>
+
+
+
+</body>
+</html>

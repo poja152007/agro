@@ -1,0 +1,37 @@
+crop,water_demand,relative_water_need,notes
+rice,very_high,5,Usually needs assured irrigation or dependable rainfall
+paddy,very_high,5,Usually needs assured irrigation or dependable rainfall
+sugarcane,very_high,5,Long-duration crop with high water requirement
+banana,very_high,5,Requires regular moisture and irrigation
+maize,medium,3,Needs timely irrigation during critical growth stages
+corn,medium,3,Needs timely irrigation during critical growth stages
+cotton,high,4,Needs supplemental irrigation in many regions
+wheat,high,4,Needs timely irrigation in many regions
+groundnut,medium,2,Needs timely irrigation; avoid waterlogging
+ground nut,medium,2,Needs timely irrigation; avoid waterlogging
+chickpea,low,1,Often suited to residual soil moisture
+gram,low,1,Often suited to residual soil moisture
+blackgram,low,1,Generally lower water demand
+black gram,low,1,Generally lower water demand
+greengram,low,1,Generally lower water demand
+green gram,low,1,Generally lower water demand
+mungbean,low,1,Generally lower water demand
+mung bean,low,1,Generally lower water demand
+lentil,low,1,Generally lower water demand
+peas,low,1,Generally lower water demand
+kidneybeans,low,1,Generally lower water demand
+kidney beans,low,1,Generally lower water demand
+pigeonpeas,medium,2,Needs timely moisture; avoid prolonged waterlogging
+pigeon peas,medium,2,Needs timely moisture; avoid prolonged waterlogging
+mothbeans,low,1,Generally lower water demand
+moth beans,low,1,Generally lower water demand
+mungbean,low,1,Generally lower water demand
+orange,medium,3,Requires regular moisture
+papaya,medium,3,Requires regular moisture
+coconut,high,4,Requires regular moisture
+mango,medium,3,Requires regular moisture
+grapes,medium,3,Requires regular moisture
+apple,medium,3,Requires regular moisture
+muskmelon,medium,3,Requires regular moisture
+watermelon,medium,3,Requires regular moisture
+melon,medium,3,Requires regular moisture

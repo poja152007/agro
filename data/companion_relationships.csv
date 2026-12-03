@@ -1,0 +1,53 @@
+crop_a,crop_b,relationship,reason
+rice,blackgram,beneficial,Legume rotation may support soil nitrogen
+rice,greengram,beneficial,Legume rotation may support soil nitrogen
+rice,mungbean,beneficial,Legume rotation may support soil nitrogen
+rice,lentil,beneficial,Legume rotation may support soil nitrogen
+rice,chickpea,beneficial,Legume rotation may support soil nitrogen
+maize,beans,beneficial,Legume intercropping or rotation may support soil nitrogen
+maize,cucumber,beneficial,Potential spatial compatibility in suitable conditions
+maize,blackgram,beneficial,Legume rotation may support soil nitrogen
+maize,mungbean,beneficial,Legume rotation may support soil nitrogen
+cotton,blackgram,beneficial,Legume rotation may support soil nitrogen
+cotton,greengram,beneficial,Legume rotation may support soil nitrogen
+cotton,mungbean,beneficial,Legume rotation may support soil nitrogen
+cotton,chickpea,beneficial,Legume rotation may support soil nitrogen
+wheat,gram,beneficial,Common rotation crop with potential nitrogen benefit
+wheat,mustard,beneficial,Common rotation crop
+potato,beans,beneficial,Legume rotation may support soil health
+potato,tomato,avoid,Same nightshade family and potential shared disease risks
+tomato,basil,beneficial,May help deter some pests under suitable conditions
+tomato,marigold,beneficial,May help deter nematodes and some pests under suitable conditions
+tomato,potato,avoid,Same nightshade family and potential shared disease risks
+tomato,cabbage,caution,Different growth requirements and possible competition
+orange,marigold,caution,Marigold may be used as a companion only after local suitability is confirmed
+banana,beans,caution,Potential competition for nutrients and space; assess local conditions
+banana,blackgram,caution,Potential competition for nutrients and space; assess local conditions
+watermelon,beans,caution,Potential competition for space and nutrients; assess local conditions
+watermelon,maize,caution,Potential competition for light and space; assess local conditions
+pomegranate,blackgram,caution,Potential competition for nutrients and space; assess local conditions
+pomegranate,mungbean,caution,Potential competition for nutrients and space; assess local conditions
+mothbeans,pearl_millet,beneficial,Potential compatible dryland companion under suitable conditions
+mothbeans,mungbean,caution,Both are pulses and may compete for similar resources
+grapes,beans,caution,Potential competition for nutrients and space; assess local conditions
+grapes,blackgram,caution,Potential competition for nutrients and space; assess local conditions
+mango,blackgram,caution,Potential competition for nutrients and space; assess local conditions
+mango,mungbean,caution,Potential competition for nutrients and space; assess local conditions
+apple,beans,caution,Potential competition for nutrients and space; assess local conditions
+apple,blackgram,caution,Potential competition for nutrients and space; assess local conditions
+kidneybeans,maize,beneficial,Legume intercropping or rotation may support soil nitrogen
+kidneybeans,blackgram,caution,Both are pulses and may compete for similar resources
+jute,mungbean,beneficial,Legume rotation may support soil nitrogen
+jute,blackgram,beneficial,Legume rotation may support soil nitrogen
+coffee,blackgram,caution,Potential competition for nutrients and space; assess local conditions
+coffee,beans,caution,Potential competition for nutrients and space; assess local conditions
+coconut,banana,caution,Potential competition for nutrients and space; assess local conditions
+coconut,blackgram,caution,Potential competition for nutrients and space; assess local conditions
+papaya,beans,caution,Potential competition for nutrients and space; assess local conditions
+papaya,blackgram,caution,Potential competition for nutrients and space; assess local conditions
+lentil,chickpea,caution,Both are pulses and may compete for similar resources
+lentil,mungbean,caution,Both are pulses and may compete for similar resources
+muskmelon,beans,caution,Potential competition for space and nutrients; assess local conditions
+muskmelon,maize,caution,Potential competition for light and space; assess local conditions
+pigeonpeas,blackgram,caution,Both are pulses and may compete for similar resources
+pigeonpeas,mungbean,caution,Both are pulses and may compete for similar resources

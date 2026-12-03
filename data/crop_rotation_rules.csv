@@ -1,0 +1,19 @@
+crop,family,avoid_next_family,preferred_next_family,reason
+rice,grass,grass,legume,Prototype preference for a legume after a cereal; verify local suitability
+maize,grass,grass,legume,Prototype preference for a legume after a cereal; verify local suitability
+wheat,grass,grass,legume,Prototype preference for a legume after a cereal; verify local suitability
+cotton,malvaceae,malvaceae,legume,Prototype family-diversification rule; crop duration and local suitability require review
+tomato,solanaceae,solanaceae,legume,Prototype restriction on consecutive crops from the same family
+potato,solanaceae,solanaceae,legume,Prototype restriction on consecutive crops from the same family
+blackgram,legume,legume,grass,Prototype preference for a cereal after a legume; no nutrient benefit is quantified
+greengram,legume,legume,grass,Prototype preference for a cereal after a legume; no nutrient benefit is quantified
+chickpea,legume,legume,grass,Prototype preference for a cereal after a legume; no nutrient benefit is quantified
+mustard,brassicaceae,brassicaceae,legume,Prototype family-diversification rule; verify local suitability
+groundnut,legume,legume,grass,Prototype preference for a cereal after a legume; verify local suitability
+pigeonpeas,legume,legume,grass,Prototype family rule only; variety duration must be checked before assigning a period
+mothbeans,legume,legume,grass,Prototype preference for a cereal after a legume; verify local suitability
+lentil,legume,legume,grass,Prototype preference for a cereal after a legume; verify local suitability
+kidneybeans,legume,legume,grass,Prototype preference for a cereal after a legume; verify local suitability
+peas,legume,legume,grass,Prototype preference for a cereal after a legume; verify local suitability
+watermelon,cucurbitaceae,cucurbitaceae,legume,Prototype restriction on consecutive cucurbit crops; season and water suitability require review
+muskmelon,cucurbitaceae,cucurbitaceae,legume,Prototype restriction on consecutive cucurbit crops; season and water suitability require review

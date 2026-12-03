@@ -1,0 +1,35 @@
+crop,residue_carbon_input_kg_per_ha,nitrogen_fixing,cover_crop,notes
+rice,2500,false,false,Rice residue can contribute carbon when retained rather than burned.
+wheat,2200,false,false,Wheat residue can contribute carbon when retained rather than burned.
+maize,2800,false,false,Maize residue can contribute carbon when retained rather than burned.
+corn,2800,false,false,Maize residue can contribute carbon when retained rather than burned.
+cotton,1800,false,false,Cotton residue contribution varies with residue management.
+sugarcane,3500,false,false,Sugarcane residue contribution varies with harvest and management.
+ragi,2000,false,false,Finger millet residue can contribute carbon when retained.
+finger millet,2000,false,false,Finger millet residue can contribute carbon when retained.
+groundnut,1800,true,false,Groundnut is a nitrogen-fixing legume in many farming systems.
+ground nut,1800,true,false,Groundnut is a nitrogen-fixing legume in many farming systems.
+chickpea,1500,true,false,Chickpea is a nitrogen-fixing legume in many farming systems.
+gram,1500,true,false,Chickpea/gram is a nitrogen-fixing legume in many farming systems.
+blackgram,1500,true,false,Black gram is a nitrogen-fixing legume in many farming systems.
+black gram,1500,true,false,Black gram is a nitrogen-fixing legume in many farming systems.
+greengram,1500,true,false,Green gram is a nitrogen-fixing legume in many farming systems.
+green gram,1500,true,false,Green gram is a nitrogen-fixing legume in many farming systems.
+mungbean,1500,true,false,Mung bean is a nitrogen-fixing legume in many farming systems.
+mung bean,1500,true,false,Mung bean is a nitrogen-fixing legume in many farming systems.
+lentil,1400,true,false,Lentil is a nitrogen-fixing legume in many farming systems.
+peas,1500,true,false,Peas are nitrogen-fixing legumes in many farming systems.
+kidneybeans,1500,true,false,Kidney beans are nitrogen-fixing legumes in many farming systems.
+kidney beans,1500,true,false,Kidney beans are nitrogen-fixing legumes in many farming systems.
+pigeonpeas,2200,true,false,Pigeon pea is a nitrogen-fixing legume in many farming systems.
+pigeon peas,2200,true,false,Pigeon pea is a nitrogen-fixing legume in many farming systems.
+mothbeans,1300,true,false,Moth bean is a nitrogen-fixing legume in many farming systems.
+moth beans,1300,true,false,Moth bean is a nitrogen-fixing legume in many farming systems.
+soybean,2000,true,false,Soybean is a nitrogen-fixing legume in many farming systems.
+cowpea,1800,true,true,Cowpea can be used as a cover crop in suitable systems.
+cowpeas,1800,true,true,Cowpea can be used as a cover crop in suitable systems.
+green manure,3000,true,true,Green-manure crops are intended to add biomass and organic matter.
+dhaincha,3200,true,true,Dhaincha is commonly used as a green-manure crop.
+sesbania,3200,true,true,Sesbania is commonly used as a green-manure crop.
+sunhemp,3000,true,true,Sunhemp is commonly used as a green-manure crop.
+crotalaria,3000,true,true,Crotalaria is commonly used as a green-manure crop.

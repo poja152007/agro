@@ -6,4 +6,5 @@ scikit-learn
 joblib
 PyMySQL
 gunicorn
-
+tensorflow
+matplotlib
